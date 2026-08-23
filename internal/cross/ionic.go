@@ -22,10 +22,12 @@ func DebyeShorterAtHigherI(p phys.Params) (Rule, error) {
 	if err != nil {
 		return Rule{}, err
 	}
+	d0 = phys.HoldDebyeNm(d0)
 	d1, err := phys.DebyeLengthNm(raised)
 	if err != nil {
 		return Rule{}, err
 	}
+	d1 = phys.HoldDebyeNm(d1)
 	pass := d1 < d0
 	detail := fmt.Sprintf(
 		"I×10 ⇒ Debye 长度 %.4g → %.4g nm（期望变短）", d0, d1)
