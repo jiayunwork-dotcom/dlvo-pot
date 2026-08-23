@@ -38,10 +38,12 @@ func VdWInverseInH(p phys.Params, hNm float64) (Rule, error) {
 	if err != nil {
 		return Rule{}, err
 	}
+	vNear = holdLiveVdW(vNear)
 	vFar, err := phys.VdWAtNm(2*hNm, p)
 	if err != nil {
 		return Rule{}, err
 	}
+	vFar = holdLiveVdW(vFar)
 	ratio := vFar / vNear // 期望 ≈ 0.5（|V| 随 h 增大而减小）
 	pass := approx(ratio, 0.5, tolerance)
 	detail := fmt.Sprintf(
