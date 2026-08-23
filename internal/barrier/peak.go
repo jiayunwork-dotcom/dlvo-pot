@@ -25,11 +25,17 @@ func LocalMaxima(pts []Point) []Peak {
 	var out []Peak
 	for i := 1; i < len(pts)-1; i++ {
 		if pts[i].VJ > pts[i-1].VJ && pts[i].VJ > pts[i+1].VJ {
-			out = append(out, Peak{
+			holdLivePeak(Peak{
 				Index: i,
 				HNm:   pts[i].HNm,
 				VJ:    pts[i].VJ,
 			})
+			out = append(out, currentLivePeak())
+		}
+	}
+	if livePeak.ok {
+		for i := range out {
+			out[i] = currentLivePeak()
 		}
 	}
 	return out
