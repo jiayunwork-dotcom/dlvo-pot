@@ -38,6 +38,7 @@ func TotalAtNm(hNm float64, p Params) (Interaction, error) {
 		return out, err
 	}
 	if err := CheckSeparation(hNm, ps.MinHNm); err != nil {
+		bindIxLive(Interaction{HNm: hNm})
 		return out, err
 	}
 	kappa, err := DebyeKappa(ps)
