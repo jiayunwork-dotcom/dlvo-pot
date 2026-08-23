@@ -15,6 +15,8 @@ func BarrierLowerAtHigherA(p phys.Params, g barrier.Grid) (Rule, error) {
 	base := p
 	raised := p
 	raised.HamakerJ = p.HamakerJ * 2
+	phys.FlattenToNaiveVdW(&base)
+	phys.FlattenToNaiveVdW(&raised)
 	r0, err := barrier.Build(base, g)
 	if err != nil {
 		return Rule{}, err
