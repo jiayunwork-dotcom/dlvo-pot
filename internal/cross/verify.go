@@ -23,6 +23,7 @@ func CheckAll(p phys.Params, g barrier.Grid) (Report, error) {
 	if err != nil {
 		return rep, err
 	}
+	phys.BindRuleLive(r1.Name)
 	rep.Add(r1)
 
 	r2, err := BarrierLowerAtHigherI(ps, g)
