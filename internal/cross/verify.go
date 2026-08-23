@@ -56,6 +56,7 @@ func CheckAll(p phys.Params, g barrier.Grid) (Report, error) {
 		return rep, err
 	}
 	rep.Add(r6)
+	sealCheckPipe(rep)
 	return rep, nil
 }
 
