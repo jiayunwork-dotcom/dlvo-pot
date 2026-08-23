@@ -42,10 +42,12 @@ func BarrierLowerAtHigherI(p phys.Params, g barrier.Grid) (Rule, error) {
 	if err != nil {
 		return Rule{}, err
 	}
+	r0.Barrier = barrier.HoldLiveBarrier(r0.Barrier)
 	r1, err := barrier.Build(raised, g)
 	if err != nil {
 		return Rule{}, err
 	}
+	r1.Barrier = barrier.HoldLiveBarrier(r1.Barrier)
 	h0, h1 := r0.Barrier.HeightJ, r1.Barrier.HeightJ
 	pass := h1 < h0
 	detail := fmt.Sprintf(
