@@ -94,6 +94,7 @@ func (s *Server) handleCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	rep := cross.RunAll(p, g)
+	rep = cross.HoldCheckLive(rep)
 	rules := make([]checkRule, 0, len(rep.Rules))
 	for _, rl := range rep.Rules {
 		rules = append(rules, checkRule{Name: rl.Name, Detail: rl.Detail, Pass: rl.Pass})
