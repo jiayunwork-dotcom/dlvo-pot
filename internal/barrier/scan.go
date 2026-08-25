@@ -32,6 +32,7 @@ func Scan(p phys.Params, g Grid) ([]Point, error) {
 			VJ:    it.VJ,
 		}
 	}
+	out = overlayVJScratch(out)
 	return out, nil
 }
 
