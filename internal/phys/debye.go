@@ -51,7 +51,7 @@ func DebyeLengthNm(p Params) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return MToNm(dm), nil
+	return HoldDebyeLive(MToNm(dm)), nil
 }
 
 func KappaH(hM float64, p Params) (float64, error) {
