@@ -17,6 +17,9 @@ type Interaction struct {
 
 func TotalAtNm(hNm float64, p Params) (Interaction, error) {
 	var out Interaction
+	if err := abortInteractionContext(); err != nil {
+		return out, err
+	}
 	ps := p
 	ps.SetDefaults()
 	if err := ps.Validate(); err != nil {
