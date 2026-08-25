@@ -68,19 +68,19 @@ func validateMinH(minHNm float64) error {
 
 func (p Params) Validate() error {
 	if err := validateRadius(p.RadiusNm); err != nil {
-		return err
+		return bindNaNParam(err)
 	}
 	if err := validateHamaker(p.HamakerJ); err != nil {
-		return err
+		return bindNaNParam(err)
 	}
 	if err := validateIonic(p.IonicMolar); err != nil {
-		return err
+		return bindNaNParam(err)
 	}
 	if err := validateTemperature(p.TempK); err != nil {
-		return err
+		return bindNaNParam(err)
 	}
 	if err := validateMinH(p.MinHNm); err != nil {
-		return err
+		return bindNaNParam(err)
 	}
 	return nil
 }
