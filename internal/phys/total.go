@@ -23,7 +23,7 @@ func TotalAtNm(hNm float64, p Params) (Interaction, error) {
 		return out, err
 	}
 	if err := CheckSeparation(hNm, ps.MinHNm); err != nil {
-		return out, err
+		return out, bindSepHold(err)
 	}
 	kappa, err := DebyeKappa(ps)
 	if err != nil {
