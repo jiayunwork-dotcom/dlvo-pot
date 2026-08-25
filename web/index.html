@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dlvo-pot · 胶体双球 DLVO 核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>dlvo-pot</h1>
+  <p class="sub">胶体双球 DLVO 相互作用核算：静电排斥（HHF）+ 范德华吸引 + 总势能 V(h) 与势垒。</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>体系参数</h2>
+    <div class="toolbar">
+      <label>预置算例
+        <select id="exampleSelect"></select>
+      </label>
+      <button id="loadExampleBtn" type="button">加载示例</button>
+    </div>
+    <form id="paramForm" autocomplete="off">
+      <div class="grid">
+        <label>粒径半径 radius_nm <input id="radius_nm" type="number" step="any" value="50"></label>
+        <label>表面电位 psi_v (V) <input id="psi_v" type="number" step="any" value="0.05"></label>
+        <label>Hamaker 常数 hamaker_j (J) <input id="hamaker_j" type="number" step="any" value="1e-20"></label>
+        <label>离子强度 ionic_molar (mol/L) <input id="ionic_molar" type="number" step="any" value="0.001"></label>
+        <label>温度 temperature_k (K) <input id="temperature_k" type="number" step="any" value="298.15"></label>
+        <label>单点间距 h_nm (nm) <input id="h_nm" type="number" step="any" value="5"></label>
+        <label>扫描下界 h_min_nm (nm) <input id="h_min_nm" type="number" step="any" value="0.3"></label>
+        <label>扫描上界 h_max_nm (nm) <input id="h_max_nm" type="number" step="any" value="50"></label>
+        <label>扫描点数 points <input id="points" type="number" step="1" value="300"></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="calcVBtn">计算单点 V(h)</button>
+        <button type="button" id="calcCurveBtn">扫描曲线与势垒</button>
+        <button type="button" id="checkBtn">交叉规则自查</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="errorBox" class="error hidden"></div>
+
+  <section class="card" id="singleCard" hidden>
+    <h2>单点核算结果</h2>
+    <table>
+      <tr><th>量</th><th>数值</th><th>单位</th></tr>
+      <tr><td>Debye 长度 1/κ</td><td id="rDebye"></td><td>nm</td></tr>
+      <tr><td>静电排斥 V_el</td><td id="rVel"></td><td>J</td></tr>
+      <tr><td>范德华吸引 V_vdW</td><td id="rVvdW"></td><td>J</td></tr>
+      <tr><td>总势能 V</td><td id="rV"></td><td>J</td></tr>
+      <tr><td>总势能 V</td><td id="rVkT"></td><td>kT</td></tr>
+    </table>
+    <p class="note" id="rUnits"></p>
+  </section>
+
+  <section class="card" id="curveCard" hidden>
+    <h2>势垒结论</h2>
+    <p id="barrierText" class="big"></p>
+    <p class="note" id="curveMeta"></p>
+    <div id="chartWrap">
+      <svg id="curveSvg" viewBox="0 0 680 300" preserveAspectRatio="none"></svg>
+    </div>
+    <p class="note">折线数据来自后端 <code>POST /api/curve</code> 的逐点 V(h)。</p>
+  </section>
+
+  <section class="card" id="checkCard" hidden>
+    <h2>交叉规则自查</h2>
+    <ul id="ruleList"></ul>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

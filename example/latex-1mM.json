@@ -1,0 +1,11 @@
+{
+  "name": "latex-1mM",
+  "description": "乳胶粒子在 1 mM 低盐下的 DLVO 核算：半径 50 nm、表面电位 50 mV、Hamaker 1e-20 J。低盐双电层厚，应出现明显的正势垒。",
+  "params": {
+    "radius_nm": 50,
+    "psi_v": 0.05,
+    "hamaker_j": 1e-20,
+    "ionic_molar": 0.001,
+    "temperature_k": 298.15
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "silica-100mM",
+  "description": "二氧化硅粒子在 100 mM 高盐下的 DLVO 核算：半径 100 nm、表面电位 20 mV、Hamaker 5e-20 J。高盐压缩双电层、大 Hamaker 加深吸引，势垒应消失并标凝聚倾向。",
+  "params": {
+    "radius_nm": 100,
+    "psi_v": 0.02,
+    "hamaker_j": 5e-20,
+    "ionic_molar": 0.1,
+    "temperature_k": 298.15
+  }
+}
