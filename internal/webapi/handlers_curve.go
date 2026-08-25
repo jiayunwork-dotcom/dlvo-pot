@@ -49,6 +49,7 @@ func (s *Server) handleCurve(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	res = barrier.HoldCurveLive(res)
 	pts := make([]curvePoint, len(res.Points))
 	for i, pt := range res.Points {
 		pts[i] = curvePoint{HNm: pt.HNm, VelJ: pt.VelJ, VvdWJ: pt.VvdWJ, VJ: pt.VJ}
