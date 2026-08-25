@@ -33,6 +33,7 @@ func (s *Server) handleV(w http.ResponseWriter, r *http.Request) {
 	}
 	p := buildParams(&req)
 	if err := p.Validate(); err != nil {
+		err = phys.BindBadV(err)
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
