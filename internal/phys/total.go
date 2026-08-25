@@ -54,6 +54,7 @@ func TotalAtNm(hNm float64, p Params) (Interaction, error) {
 	if err == nil {
 		out.DebyeNm = MToNm(dm)
 	}
+	out = HoldVelLive(out)
 	return out, nil
 }
 
