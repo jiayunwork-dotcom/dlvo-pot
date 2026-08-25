@@ -45,6 +45,7 @@ func (s *Server) handleV(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	it = phys.HoldVLive(it)
 	writeJSON(w, http.StatusOK, vResponse{
 		OK:            true,
 		HNm:           it.HNm,
